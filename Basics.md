@@ -1,18 +1,14 @@
-KlumDSL consists of a number of Annotations: 
+KlumAST consists of a number of Annotations: 
 
-`@DSL` annotates all domain classes, i.e. classes of objects to be generated via the DSL.
+- `@DSL` annotates all domain classes, i.e. classes of objects to be generated via the DSL.
+- `@Key` annotates the optional key field of a dsl object (see below).
+- `@Owner` annotates the optional owner field of a dsl object.
+- `@Field` is an optional field to further configure the handling of specific fields (esp. naming).
+- `@Validation` and `@Validate` provide automatic validation of model values.
+- `@PostCreate` and `@PostApply` can be used to designate lifecycle methods.
 
-`@Key` annotates the optional key field of a dsl object (see below).
-
-`@Owner` annotates the optional owner field of a dsl object.
-
-`@Field` is an optional field to further configure the handling of specific fields (esp. naming).
-
-`@Validation` and `@Validate` provide automatic validation of model values.
-
-`@PostCreate` and `@PostApply` can be used to designate lifecycle methods.
-## @DSL
-DSL is used to designate a DSL/Model object, which is enriched using the AST Transformation.
+# @DSL
+DSL is used to designate a DSL/Model object, which is enriched using the AST transformation.
 
 The DSL annotation leads to the creation of a couple of useful methods.
 
@@ -67,7 +63,10 @@ Config.create(name: 'Dieter', age: 15)
 
 Of course, named parameters and regular calls inside the closure can be combined ad lib.
 
+There are also a couple of [[Convenience Factories]] to load a model into client code.
+
 ## Lifecycle Methods
+
 Lifecycle methods can are methods annotated with `@PostCreate` and `@PostApply`. These methods will be called automatically
 after the creation of the object (**after afhe templatee has been applied**) and after the call to the apply method, respectively.
 
@@ -85,8 +84,9 @@ Currently, it is in discussion whether this should be deep clone instead, see: (
 
 If not yet present, `equals()` and `toString()` methods are generated using the respective ASTTransformations. You
 can customize them by using the original ASTTransformations.
-    
-## Field setter for simple fields
+
+## Field setter
+### Field setter for simple fields
 
 For each simple value field create an accessor named like the field, containing the field type as parameter 
 
@@ -299,7 +299,7 @@ Config.create {
 }
 ```
 
-### the @Key annotation
+# the @Key annotation
 
 The key annotation is used to designate a special key field, making the annotated class a keyed class. This has the
 following consequences:
@@ -310,7 +310,7 @@ following consequences:
 - only keyed classes are allowed as values in a Map
 - keyed objects in collections get a special (experimental) shortcut creator syntax.
 
-### The @Owner annotation
+# The @Owner annotation
 
 DSL-Objects can have an optional owner field, decorated with the `@Owner` annotation.
 

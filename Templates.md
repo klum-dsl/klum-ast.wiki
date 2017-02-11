@@ -1,6 +1,6 @@
 *The previous `createTemplate` method has been deprecated in favor of the new mechanism described below*
 
-The system includes a simple mechanism for configuring default values (as part of the instance creation), not in the classes:
+The system includes a simple mechanism for configuring default values (as part of the instance creation, not in the classes):
 
 Templates are regular instances of DSL objects, which will usually be assigned to a local variable. Applying a template means
  that all non-null / non-empty fields in the template are copied over from template. For Lists and Maps, shallow copies 
@@ -43,7 +43,7 @@ def template = Config.create {
 }
 ```
  
-# copyFrom())
+# copyFrom()
 
 Using `copyFrom`, one can explicitly apply a template to a single Object to be created:
 
@@ -63,10 +63,10 @@ In both notations, the `copyFrom` entry should be the first, otherwise it might 
 
 # withTemplate()
  
-`withTemplate()` provides scope templates. It takes a template and a closure, and the template is automatically 
+`withTemplate()` provides scoped templates. It takes a template and a closure, and the template is automatically 
 applied to all instance creations within that closure.
  
- __A template is only applied inside the scope when using the `create()` method, it is NOT invoked when using the 
+ __A template is only applied inside the scope when using the `create()` method (or one of the [[Convenience Factories]]), it is NOT invoked when using the 
  constructor directly!__ 
 
 Usage:
@@ -117,7 +117,7 @@ Config.withTemplate(url: "http://x.y") {
 `withTemplates` is a convenient way of applying multiple templates at one. It takes one of the following arguments:
 
 - a List of template objects, which are applied to their respective classes (templates for abstract classes are applied
-top the real class)
+to the real class)
 - a Map of classes to template instances. Can be used to explicitly define which class is used
 - a Map of classes to a Map. Uses the convenience syntax to create anonymous templates on the fly
 
@@ -168,7 +168,7 @@ Note that Groovy requires the key object to be in parantheses if it is not a Str
 
 # templates for abstract classes
 
-For abstract classes, an inner Class name `Template` is created with the following properties:
+For abstract classes, an inner class named `Template` is created with the following properties:
 
 - all abstract methods are implemented empty
 - validation is turned of
