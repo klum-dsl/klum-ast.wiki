@@ -36,10 +36,7 @@ static Config create(Closure c = {})
 static ConfigWithKey create(String name, Closure c = {})
 ```
 
-If create method does already exist, a method named `_create` is created instead.
-
-Additionally, an `apply` method is created, which takes single closure and applies it to an existing object. As with 
-`create`, if the method already exists, a `_apply` method is created.
+Additionally, an `apply` method is created, which takes single closure and applies it to an existing object.
  
 ```groovy
 def void apply(Closure c)
@@ -113,9 +110,9 @@ Config.create {
 
 ### Setter for simple collections
     
-for each simple collection, two methods are generated:
+for each simple collection, two/three methods are generated:
 
--   a method with the collection name and a List/Vararg argument for list or a Map argument for maps. These methods
+-   two methods with the collection name and a Iterable/Vararg argument for Collections or a Map argument for maps. These methods
     *add* the given parameters to the collection 
 
 -   an adder method named like the element name of the collection an containing a the element type 
@@ -132,6 +129,7 @@ creates the following methods:
 
 ```groovy
 def roles(String... values)
+def roles(Iterable<String> values)
 def role(String value)
 def levels(Map levels)
 def level(String key, Integer value)
@@ -299,6 +297,23 @@ Config.create {
 }
 ```
 
+## On collections
+
+Although most examples in this wiki use `List`, basically any class implementing / sub interface of `Collection` can be 
+used instead. There are a couple of points to take note, however:
+ 
+- The default Java Collection Framework interfaces (Collection, List, Set, SortedSet, Stack, Queue) work out of the box
+- When using a custom collection **class** or **interface**, in order for initial values to be provided, `List` must be+
+  coerced to your custom type, i.e. the code `[] as <YourType>` must be resolvable. This can be done by
+    - enhance the `List.asType()` method to handle your custom type
+    - in case of a custom class, provide a constructor taking an `Iterable` (or `Collection` or `List`) argument
+    
+However, it is strongly advised to only take the basic interfaces. If additional functionality is needed, it might make more
+sense to apply it using a decorator (for example using KlumWrap) after the object is constructed.
+
+For maps, **only `Map` and `SortedMap` is supported**.
+
+
 # the @Key annotation
 
 The key annotation is used to designate a special key field, making the annotated class a keyed class. This has the
@@ -308,7 +323,6 @@ following consequences:
 - a constructor using a single field of the key type is created (currently, only String is allowed)
 - factory and apply methods get an additional key parameter
 - only keyed classes are allowed as values in a Map
-- keyed objects in collections get a special (experimental) shortcut creator syntax.
 
 # The @Owner annotation
 

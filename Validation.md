@@ -10,7 +10,7 @@ with the `@Validate` annotation. With `VALIDATE_UNMARKED`, all non-annotated fie
  end of the `create()` method. By setting this to `MANUAL` validation must be manually initiated using the `validate()`
  method. This can be used to defer the validation if the final objects is to be assembled in multiple steps.
  
- The same effect as `Option.MANUAL` can be achieved for single instances by using the `manualValidation(boolean)` method.
+ The same effect as `Option.MANUAL` can be achieved for *single instances* by using the `manualValidation(boolean)` method.
    
 # `@Validate`
 The `@Validate` annotation controls validation of a single field. If the annotation is not present, the `@Validation.mode` 
