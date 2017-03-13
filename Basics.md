@@ -82,6 +82,12 @@ Currently, it is in discussion whether this should be deep clone instead, see: (
 If not yet present, `equals()` and `toString()` methods are generated using the respective ASTTransformations. You
 can customize them by using the original ASTTransformations.
 
+## hashCode()
+A barebone hashcode is created, with a constant 0 for non-keyed objects, and the hashcode of
+the key for keyed objects. While this is correct and works with changing objects after
+adding them to a HashSet / HashMap, the perfomance for Sets of non-Keyed objects is severely
+reduced.
+
 ## Field setter
 ### Field setter for simple fields
 
@@ -106,7 +112,6 @@ Config.create {
    name "Hallo"
 }
 ```
-
 
 ### Setter for simple collections
     
@@ -303,7 +308,7 @@ Although most examples in this wiki use `List`, basically any class implementing
 used instead. There are a couple of points to take note, however:
  
 - The default Java Collection Framework interfaces (Collection, List, Set, SortedSet, Stack, Queue) work out of the box
-- When using a custom collection **class** or **interface**, in order for initial values to be provided, `List` must be+
+- When using a custom collection **class** or **interface**, in order for initial values to be provided, `List` must be 
   coerced to your custom type, i.e. the code `[] as <YourType>` must be resolvable. This can be done by
     - enhance the `List.asType()` method to handle your custom type
     - in case of a custom class, provide a constructor taking an `Iterable` (or `Collection` or `List`) argument
@@ -313,6 +318,9 @@ sense to apply it using a decorator (for example using KlumWrap) after the objec
 
 For maps, **only `Map` and `SortedMap` is supported**.
 
+**Be careful when using a simple `Set`.** Since Klum creates barebone hashcode implementations
+ (constant zero for non-keyed objects, hashCode of key for keyed objects), a (non Sorted)`Set` of
+ non-Keyed model objects might result in a severe degradation of performance of that Set.
 
 # the @Key annotation
 
