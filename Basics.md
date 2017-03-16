@@ -85,7 +85,7 @@ can customize them by using the original ASTTransformations.
 ## hashCode()
 A barebone hashcode is created, with a constant 0 for non-keyed objects, and the hashcode of
 the key for keyed objects. While this is correct and works with changing objects after
-adding them to a HashSet / HashMap, the perfomance for Sets of non-Keyed objects is severely
+adding them to a HashSet / HashMap, the performance for Sets of non-Keyed objects is severely
 reduced.
 
 ## Field setter
