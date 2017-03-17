@@ -7,8 +7,7 @@ Templates are regular instances of DSL objects, which will usually be assigned t
  will be created. 
  
  Ignorable fields of the template (key, owner, transient or marked as `@Ignore`) are never copied over. To make creating
- templates easier, the `makeTemplate` method is provided (actually, `createTemplate` would be more convenient, unfortunately 
- it is already used by the deprecated global template mechanism), which has the following behaviour:
+ templates easier, the `createAsTemplate` method is provided, which has the following behaviour:
  
  - is always unkeyed (setting the key to null in case of a keyed class)
  - validation is turned off (since null as key might lead to an invalid object)
@@ -20,7 +19,7 @@ abstract class Parent {
     abstract int calcValue()
 }
 
-def template = Parent.makeTemplate()
+def template = Parent.createAsTemplate()
 ```
  
 Templates are also correctly applied when using inheritance, i.e. if a template is defined for the parent class,
