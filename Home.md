@@ -1,5 +1,6 @@
 KlumAST
 =======
+[![klum logo](img/klumlogo.png)](https://github.com/klum-dsl/klum-ast/wiki)
 
 Turn your models into supermodels!
 
