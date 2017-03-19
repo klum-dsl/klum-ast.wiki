@@ -1,3 +1,4 @@
+[![klum logo](img/klumlogo.png)](https://github.com/klum-dsl/klum-ast/wiki)
 * [[Home]]
 * Overview
  * [[Terms]]
