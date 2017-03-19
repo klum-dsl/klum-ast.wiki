@@ -2,6 +2,7 @@
 * [[Home]]
 * Overview
  * [[Terms]]
+ * [[Usage]]
  * [[Basics]]
  * [[Static Models]]
 * Advanced Features
@@ -12,6 +13,7 @@
  * [[Inheritance]]
  * ~~[[Alternatives Syntax]]~~
 * More
+ * [[FAQ]]
  * [[Changelog]]
  * [[Migration]]
  * [[Roadmap]]

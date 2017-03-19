@@ -1,0 +1,25 @@
+# Why and AST and not just use a ModelBuilder?
+ 
+A groovy Model Builder relies heavily on dynamic methods and properties. In comparision, a model enhanced with KlumAST
+is completely static, i.e. it can easily be used with `@TypeChecked` or `@CompileStatic`. This also makes using
+a Klum-model inside the IDE at lot more convenient (KlumAST makes heavy use of `@DelegateTo` annotation of Groovy, which
+is interpreted by most modern IDEs)
+
+# Why do I not get any code completion inside my IDE
+
+Code completion for AST Transformations in the IDE can be achieved by three different ways:
+
+- By splitting the model classes and the actual users of the model into different projects and letting the user project
+  only rely on the compiled model, modern IDEs can provide full code completion by looking at the generated code. However
+  this might not always be the most convenient solution.
+- Both Eclipse (dlsd) and Intellij IDEA (gdsl) provide mechanisms for providing hints to the IDE about the result of the
+  transformation. Unfortunately, there are currently two problems:
+  - Currently there only exists a gdsl for IDEA, which is outdated and suffers from a bug/change in the newer versions 
+    (since 2016.2), which makes them useless. For that reason, the gdsl is currently not included in the KlumAST jar file
+  - Both approaches are incompatible, effectively doubling the effort for maintaining such a solution
+- A transformation specific plugin could be implemented to encapsulate the gdsl/dlsd, however, as with solution two, 
+  this approach would need a lot of effort (contributions welcome!)
+  
+Currently, only the first approach is working, but aside of the inconvenience of maintaining two separate projects, it 
+does it rather well.
+  
