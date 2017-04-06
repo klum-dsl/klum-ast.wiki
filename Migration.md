@@ -1,3 +1,29 @@
+# Breaking changes since 0.98
+
+- Models are now read-only. That means changes to fields can only be done:
+
+  - inside an apply or create block
+  - inside a lifecycle method
+  - Note that it is still possible to some extend to change code from methods inside the class, however this
+    is strongly discouraged. It is planned to include a way to mark mutation methods with an annotation. Such methods
+    should be automatically moved to RW as well.
+  If you access mutators from outside of these methods, you will get compiler errors upon updating to KlumAST 0.98+. In 
+  that case, surround the offending code with an apply closure.
+    
+  Before:
+  ```groovy
+  model.value('bla')
+  model.name = 'Hans'
+  ```
+
+  After:
+  ```groovy
+  model.apply {
+    value('bla')
+    name = 'Hans'
+  }
+  ```
+
 # Breaking changes since 0.17
 
 the following features were dropped:
