@@ -65,7 +65,7 @@ There are also a couple of [[Convenience Factories]] to load a model into client
 ## Lifecycle Methods
 
 Lifecycle methods can are methods annotated with `@PostCreate` and `@PostApply`. These methods will be called automatically
-after the creation of the object (**after afhe templatee has been applied**) and after the call to the apply method, respectively.
+after the creation of the object (**after the template has been applied**) and after the call to the apply method, respectively.
 
 Lifecycle methods must not be `private`. They will be automatically be made protected and moved to rw instance. 
 
