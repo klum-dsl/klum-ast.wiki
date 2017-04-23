@@ -5,7 +5,7 @@ is completely static, i.e. it can easily be used with `@TypeChecked` or `@Compil
 a Klum-model inside the IDE at lot more convenient (KlumAST makes heavy use of `@DelegateTo` annotation of Groovy, which
 is interpreted by most modern IDEs)
 
-# Why do I not get any code completion inside my IDE
+# Why don't I get any code completion inside my IDE
 
 Code completion for AST Transformations in the IDE can be achieved by three different ways:
 

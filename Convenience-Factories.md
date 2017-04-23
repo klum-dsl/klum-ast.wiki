@@ -28,7 +28,7 @@ name 'Klaus'
 which is not very convenient, or you have to modify the GroovyClassLoader / GroovyShell to set a BaseScript (see
 JavaDoc of DelegatingScript for details).
 
-To most convenient solution is for [[Schema Model Consumer]] setup to modify the model project with a compiler customizer.
+To most convenient solution is for [[Usage#Schema Model Consumer]] setup to modify the model project with a compiler customizer.
 
 See the example projects for details.
 

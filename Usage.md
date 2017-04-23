@@ -51,4 +51,4 @@ kind of artifact repository.
 ### Model
 
 The schema usually consists of one or more script files containing either a `Model.create` statement or, even more 
- convenient, only the content of the `create` closure (see [[Convenience-Factories]])
+ convenient, only the content of the `create` closure (see [[Convenience Factories#Delegating Scripts]])
