@@ -28,7 +28,7 @@
 
 the following features were dropped:
 - pre using existing `create` and `apply` methods is no longer supported, this has been replaced by a lifecycle mechanism 
-  ([#38](https://github.com/klum-dsl/klum-core/issues/38)), see [[Basics#Lifecycle_Methods]]
+  ([#38](https://github.com/klum-dsl/klum-core/issues/38)), see [[Basics#lifecycle-methods]]
 - named alternatives for dsl collections
 - shortcut named mappings
 - under the hood: the inner class for dsl-collections is now optional (GDSL needs to be adapted)
