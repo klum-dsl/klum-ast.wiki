@@ -67,7 +67,7 @@ There are also a couple of [[Convenience Factories]] to load a model into client
 Lifecycle methods can are methods annotated with `@PostCreate` and `@PostApply`. These methods will be called automatically
 after the creation of the object (**after afhe templatee has been applied**) and after the call to the apply method, respectively.
 
-Lifecycle methods must not be `private`.
+Lifecycle methods must not be `private`. They will be automatically be made protected and moved to rw instance. 
 
 ## copyFrom() method
 
@@ -91,7 +91,8 @@ reduced.
 ## Field setter
 ### Field setter for simple fields
 
-For each simple value field create an accessor named like the field, containing the field type as parameter 
+For each simple value field create an accessor named like the field, containing the field type as parameter. __Since 
+0.98, these methods are only usable inside of an `apply` or `create` block.__
 
 ```groovy
 @DSL
@@ -121,6 +122,8 @@ for each simple collection, two/three methods are generated:
     *add* the given parameters to the collection 
 
 -   an adder method named like the element name of the collection an containing a the element type 
+
+__Since 0.98, these methods are only usable inside of an `apply` or `create` block.__
 
 ```groovy
 @DSL
@@ -176,7 +179,7 @@ class Keyed {
 }
 ```
     
-creates the following methods (in Config):
+creates the following methods (in Config, only valid in `apply`/`create` blocks):
 
 ```groovy
 def unkeyed(UnKeyed reuse) // reuse an exiting object
@@ -223,6 +226,8 @@ Config.create {
 Collections of DSL-Objects are created using a nested closure. The name of the (optional) outer closure is the field name, the
 name of the inner closures the element name (which defaults to field name minus a trailing 's'). The syntax for adding
 keyed members to a list and to a map is identical (obviously, only keyed objects can be added to a map).
+
+__Since 0.98, these methods are only usable inside of an `apply` or `create` block.__
 
 The inner creator can also take an existing object instead of a closure, which adds that object to the collection.
 In that case, **the owner field of the added object is only set, when it does not yet have an owner**.
@@ -341,8 +346,8 @@ the owner-field is automatically set to the outer instance.
 
 This has two dangers:
 
-- no validity checks are performed during transformation time, leading to runtime ClassCastExceptions if the owner
-  type is incorrect
+- no validity checks are performed during transformation time, instead the type of the owner is verified during 
+  runtime. If the type does not match, it is silently ignored.
 - If an object that already has an existing owner is reused, the owner is not overridden, but silently ignored. I.e. the first
   object that an object is assigned to, is the actual owner.
 
@@ -364,24 +369,3 @@ def c = Config.create {
 assert c.bar.owner === c
 ```
 
-Note that since 0.17.0, the `projects` closure is only optional syntactic sugar, `project` entry could also be out
-directly under config.
-
-Since complete objects are created, using the configuration is simple:
-
-```groovy
-if (config.debugMode) println "Debug mode is active!"
-
-config.projects.each { name, project ->
-    println "Running $name with '${project.mvn.goals.join(' ')}'"
-}
-
-def projectsWithoutClean = config.projects.findAll { !it.value.mvn.goals.contains("clean")}.values()
-
-if (projectsWithoutClean) {
-    println "WARNING: The following projects do not clean before build:"
-    projectsWithoutClean.each {
-        println it    
-    }
-}
-```

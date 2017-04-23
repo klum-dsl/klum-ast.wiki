@@ -14,7 +14,7 @@ Use the following snippet to include KlumAST in your project:
     <dependency>
         <groupId>com.blackbuild.klum.ast</groupId>
         <artifactId>klum-ast</artifactId>
-        <version>0.97.5</version>
+        <version>0.98.0</version>
     </dependency>
     ...
 </dependencies>
@@ -29,8 +29,26 @@ For Gradle, setup is similar:
 
 ```groovy
 dependencies {
-    compileOnly 'com.blackbuild.klum.ast:klum-ast:0.97.5'
+    compileOnly 'com.blackbuild.klum.ast:klum-ast:0.98.0'
     compileOnly 'org.codehaus.groovy:groovy-all:2.4.9'
 }
 ```
 
+# Project setup
+
+In a typical scenario, you will have two or three disjunct projects.
+
+## Schema - Model - Consumer
+
+This is a typical scenario for Unifying DevOps Models. In this scenario, three distinct projects are created:
+
+### Schema
+
+The schema contains the 'Schema' of the model (comparable to an XSD file), i.e. all the classes annotated with `@DSL`.
+Usally, this model will also contain unit tests. It will end by uploading the complete schema as a jar file into some
+kind of artifact repository.
+
+### Model
+
+The schema usually consists of one or more script files containing either a `Model.create` statement or, even more 
+ convenient, only the content of the `create` closure (see [[Convenience-Factories]])
