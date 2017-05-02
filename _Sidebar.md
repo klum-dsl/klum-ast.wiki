@@ -11,7 +11,7 @@
  * [[Validation]]
  * [[Default Values]]
  * [[Inheritance]]
- * ~~[[Alternatives Syntax]]~~
+ * [[Alternatives Syntax]]
 * More
  * [[FAQ]]
  * [[Changelog]]
