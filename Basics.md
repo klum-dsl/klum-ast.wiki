@@ -350,7 +350,7 @@ Config.create {
 
 #### Polymorphic collection members
 
-As with [[#Polymorphics DSL members]], members of collections can also be of subclasses of the declared types. The
+As with [Polymorphics DSL members](#Polymorphics DSL members), members of collections can also be of subclasses of the declared types. The
 same mechanisms for single members can be used for collections, too (with the same caveats as above).
 
 Also, a more powerful approach is available using the [[Alternatives Syntax]].
