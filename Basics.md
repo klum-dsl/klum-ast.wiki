@@ -244,7 +244,7 @@ but is not longer valid for static type checking.
 
 This problem could be solved by providing an small dsld / gdsl script or a custom IDE plugin.
 
-##### reuse syntax
+##### Reuse syntax
 
 By using an actual `create` call on the target type, the target object is first created and than applied to field-method:
 
@@ -350,7 +350,7 @@ Config.create {
 
 #### Polymorphic collection members
 
-As with [Polymorphics DSL members](#Polymorphics DSL members), members of collections can also be of subclasses of the declared types. The
+As with [Polymorphic DSL members](#polymorphic-dsl-members), members of collections can also be of subclasses of the declared types. The
 same mechanisms for single members can be used for collections, too (with the same caveats as above).
 
 Also, a more powerful approach is available using the [[Alternatives Syntax]].
