@@ -221,6 +221,47 @@ Config.create {
 }
 ```
 
+#### Polymorphic DSL members
+
+To create subclasses of the requested element (the field is of type `Element`, but we want the value to be of
+type `SubElement`), there are several options:
+
+##### Typed factory methods
+
+For non final field types, a polymorphic setter is created that takes the requested type as first parameter:
+
+```groovy
+Config.create {
+  main(SubElement) {
+    ...
+  }
+}
+```
+
+This approach was the default one in earlier versions of the library and is still the nicest looking, 
+but since the switch to read only models, code completion in the IDE does not work anymore. The code, however still works,
+but is not longer valid for static type checking.
+
+This problem could be solved by providing an small dsld / gdsl script or a custom IDE plugin.
+
+##### reuse syntax
+
+By using an actual `create` call on the target type, the target object is first created and than applied to field-method:
+
+```groovy
+Config.create {
+  main SubElement.create {
+    ...
+  }
+}
+```
+
+There is, however one small differences in the timing with this approach. With the normal approach, the owner
+reference of the inner object is set __before__ the configuration closure is called, meaning that the closure can
+access the owner field or methods which use it. With the second approach, the owner is set __after__ the create closure
+is completed.
+
+
 ### Collections of DSL Objects
 
 Collections of DSL-Objects are created using a nested closure. The name of the (optional) outer closure is the field name, the
@@ -306,6 +347,13 @@ Config.create {
     mapElement createAnObject("Hans", "Franz") // owner is set to Config instance
 }
 ```
+
+#### Polymorphic collection members
+
+As with [[#Polymorphics DSL members]], members of collections can also be of subclasses of the declared types. The
+same mechanisms for single members can be used for collections, too (with the same caveats as above).
+
+Also, a more powerful approach is available using the [[Alternatives Syntax]].
 
 ## On collections
 
