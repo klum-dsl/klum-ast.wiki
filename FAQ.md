@@ -32,3 +32,13 @@ one major use case, the actual target of the project has much increased. Thus th
 Klum stands for Konfiguration Library for Unified Modelling - but it is also used to turn models into supermodels (_wink,
 wink_).  
 
+
+# What about the volatile deprecation strategy?
+
+While evolving, KlumAST went through a lot of stages. Since the project evolution is driven by actual use cased and real
+project needs, this lead to a somewhat hit and run strategy while stabilizing the API.
+
+The goal is to reduce this as much as possible in the future. However, a couple of breaking changes are still on the
+list in the goal of further reducing the clutter of the model API.
+
+This second stage will start with the removal of the deprecated methods, which is targeted to 1.1.
