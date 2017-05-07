@@ -11,7 +11,7 @@ Code completion for AST Transformations in the IDE can be achieved by three diff
 
 - By splitting the model classes and the actual users of the model into different projects and letting the user project
   only rely on the compiled model, modern IDEs can provide full code completion by looking at the generated code. However
-  this might not always be the most convenient solution.
+  this might not always be the most convenient solution. see [[Usage]] for details.
 - Both Eclipse (dlsd) and Intellij IDEA (gdsl) provide mechanisms for providing hints to the IDE about the result of the
   transformation. Unfortunately, there are currently two problems:
   - Currently there only exists a gdsl for IDEA, which is outdated and suffers from a bug/change in the newer versions 
@@ -23,3 +23,12 @@ Code completion for AST Transformations in the IDE can be achieved by three diff
 Currently, only the first approach is working, but aside of the inconvenience of maintaining two separate projects, it 
 does it rather well.
   
+  
+# What does the name mean?
+
+KlumAST was formerly called ConfigDSL because its main usage was config files. While configuration files are still
+one major use case, the actual target of the project has much increased. Thus the renaming. 
+
+Klum stands for Konfiguration Library for Unified Modelling - but it is also used to turn models into supermodels (_wink,
+wink_).  
+
