@@ -36,6 +36,8 @@ static Config create(Closure c = {})
 static ConfigWithKey create(String name, Closure c = {})
 ```
 
+__Note that the creation methods might be eventually moved to a separate factory class for a model.__
+
 Additionally, an `apply` method is created, which takes single closure and applies it to an existing object.
  
 ```groovy
