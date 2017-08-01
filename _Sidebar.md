@@ -12,6 +12,7 @@
   * [[Default Values]]
   * [[Inheritance]]
   * [[Alternatives Syntax]]
+  * [[Advanced Techniques]]
 * More
   * [[FAQ]]
   * [[Changelog]]
