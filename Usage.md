@@ -14,7 +14,7 @@ Use the following snippet to include KlumAST in your project:
     <dependency>
         <groupId>com.blackbuild.klum.ast</groupId>
         <artifactId>klum-ast</artifactId>
-        <version>0.98.0</version>
+        <version>${version}</version>
     </dependency>
     ...
 </dependencies>
@@ -29,8 +29,8 @@ For Gradle, setup is similar:
 
 ```groovy
 dependencies {
-    compileOnly 'com.blackbuild.klum.ast:klum-ast:0.98.0'
-    compileOnly 'org.codehaus.groovy:groovy-all:2.4.9'
+    compileOnly 'com.blackbuild.klum.ast:klum-ast:${version}'
+    compileOnly 'org.codehaus.groovy:groovy-all:2.4.12'
 }
 ```
 
