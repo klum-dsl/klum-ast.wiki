@@ -268,7 +268,7 @@ is completed.
 
 Collections of DSL-Objects are created using a nested closure. The name of the (optional) outer closure is the field name, the
 name of the inner closures the element name (which defaults to field name minus a trailing 's'). The syntax for adding
-keyed members to a list and to a map is identical (obviously, only keyed objects can be added to a map).
+keyed members to a list and to a map is identical.
 
 __Since 0.98, these methods are only usable inside of an `apply` or `create` block.__
 
@@ -349,6 +349,50 @@ Config.create {
     mapElement createAnObject("Hans", "Franz") // owner is set to Config instance
 }
 ```
+
+#### Automatic Key determination for DSL-Map entries
+In case of a keyed Map-Element, the key is automatically used as key for the map entry.
+This can be overriden using `@Field.keyMapping`, which also allows using unkeyed elements in Maps.
+
+```groovy
+@DSL class Foo {
+    @Field(keyMapping = { it.secondary })
+    Map<String, Bar> bars
+    @Field(keyMapping = { it.secondary })
+    Map<String, TwoBar> twobars
+}
+
+@DSL class Bar {
+    String secondary
+}
+
+@DSL class TwoBar {
+    @Key String key
+    String secondary
+}
+
+def instance = Foo.create {
+    bar {
+        secondary "blub"
+    }
+    bar {
+        secondary "bli"
+    }
+    twobar("boink") {
+        secondary "blub"
+    }
+    twobar("bunk") {
+        secondary "bli"
+    }
+}
+
+instance.bars.blub
+instance.bars.bli
+
+instance.twobars.blub.key == "boink"
+instance.twobars.bli.key == "bunk"
+```
+
 
 #### Polymorphic collection members
 
@@ -439,17 +483,21 @@ because it would be overshadowed in configuration closures.__
 The `@Field` annotation has a value of type `FieldType` where special handling of the field
 can be configured. Currently, there a two values:
 
-## INTERNAL
-Fields marked as `INTERNAL` are not externally writable, all dsl methods as well as the dsl methods
+## PROTECTED
+Fields marked as `PROTECTED` are not externally writable, all dsl methods as well as the dsl methods
 are created as protected. This essentially means that they cannot be changed directly by a user of
 the DSL. They can only be changed via custom mutator (or lifecycle) methods or other setters.
 
 ## TRANSIENT
-
 `TRANSIENT` fields are similar in that they don't get dsl methods either. However, in contrast
 to all other fields, the retain a public setter in the model, taking them effectively
 out of the [[Static Models]] concept. They can be used to add transient data that is not
 part of the model itself. Transient fields are ignored when checking for equality.
+
+## IGNORED
+`IGNORED` fields get not DSL accessors at all. Their setters are still moved to the
+RW class. As with PROTECTED this means that these fields can effectively only be set
+from inside lifecycle or mutator methods.
 
 # DSL Interfaces
 As of version 1.2.0, interfaces can me marked with `@DSL` as well. No transformation will
