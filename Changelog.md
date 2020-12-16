@@ -1,4 +1,4 @@
-## 1.2.0 (unreleased)
+## 1.2.0
 - New Features
     - Allow manual IDE hints for delegation to the RW class (see [#101](https://github.com/klum-dsl/klum-ast/issues/101))
     - Collection factories can now include templates (see [#77](https://github.com/klum-dsl/klum-ast/issues/77))
@@ -20,6 +20,7 @@
     - Allow owner methods in addition to owner fields (see [Owner methods](https://github.com/klum-dsl/klum-ast/wiki/Basics#owner-annotations) and [#176](https://github.com/klum-dsl/klum-ast/issues/176)) 
     - Added option to auto set the key value on a single dsl field with a keyed parameter (see [#186](https://github.com/klum-dsl/klum-ast/issues/186))
     - Added experimental gdsl file to fix code completion for polymorphic methods (at least in IntelliJ IDEA)
+    - Convenience factory for multiple scripts at once (see [#198]("https://github.com/klum-dsl/klum-ast/issues/198"))
 
 - Changes/Improvements
     - Issue a warning if a field is named `owner`
