@@ -11,19 +11,12 @@ Use the following snippet to include KlumAST in your project:
 ## Maven
 ```xml
 <dependencies>
- <dependency>
-  <groupId>com.blackbuild.klum.ast</groupId>
-  <artifactId>klum-ast</artifactId>
-  <version>...</version>
-  <optional>true</optional>
- </dependency>
- <dependency>
-  <groupId>com.blackbuild.klum.ast</groupId>
-  <artifactId>klum-ast-runtime</artifactId>
-  <version>...</version>
-  <scope>runtime</scope>
- </dependency>
- ...
+    <dependency>
+        <groupId>com.blackbuild.klum.ast</groupId>
+        <artifactId>klum-ast</artifactId>
+        <version>1.2.2</version>
+    </dependency>
+    ...
 </dependencies>
 ```
 
@@ -36,12 +29,13 @@ For Gradle, setup is similar:
 
 ```groovy
 dependencies {
-  compileOnly 'org.codehaus.groovy:groovy-all:2.4.12'
-  compileOnly 'com.blackbuild.klum.ast:klum-ast:<version>'
-  implementation 'com.blackbuild.klum.ast:klum-ast-runtime:<version>'
-  ...
+    compile 'com.blackbuild.klum.ast:klum-ast:1.2.2'
+    compileOnly 'org.codehaus.groovy:groovy-all:2.4.12'
 }
 ```
+
+__Attention:__  as of 1.2.0, advanced features of KlumAST need the library to
+be present on the classpath during runtime
 
 # Project setup
 
