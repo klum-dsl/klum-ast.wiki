@@ -7,6 +7,7 @@
   - `boolean` fields are never validated (makes no sense), `Boolean` fields are evaluated against not null, not against Groovy Truth (i.e. the field must have an explicit value assigned) (see [#223](https://github.com/klum-dsl/klum-ast/issues/223))
   - Provide `@Required` as an alternative to an empty `@Validate` annotation (see [#221](https://github.com/klum-dsl/klum-ast/issues/221))
   - `EnumSet` fields are no supported. Note that for enum sets a copy of the underlying set is returned as opposed to a readonly instance. (see [#249](https://github.com/klum-dsl/klum-ast/issues/249))
+  - Converter methods are now honored for Alternatives methods as well. (see [#270](https://github.com/klum-dsl/klum-ast/issues/270))
 - Breaking changes
     - it is a compile error to place the `@Validate` annotation on a boolean field.
     - KlumAST is split into different modules, klum-ast-compile is compile-time only,
@@ -22,6 +23,7 @@
 - Fixes
   - since rc.13
     - Fix polymorphic virtual setters (see [#250](https://github.com/klum-dsl/klum-ast/issues/250))
+    - Converter methods should honor default values (see [#268](https://github.com/klum-dsl/klum-ast/issues/268))
   - since rc.12
     - More fixes to nested generics (see [#248](https://github.com/klum-dsl/klum-ast/issues/248))
   - since rc.11
@@ -34,6 +36,11 @@
   - since rc.5
     - Visiblity for creator methods was wrong (see [#232](https://github.com/klum-dsl/klum-ast/issues/232))
     
+- Dependency changes/Internal
+  - since rc.14
+    - Update Jackson to 2.13.3 (see [#260](https://github.com/klum-dsl/klum-ast/issues/260))
+    - Use Sonatype Lift
+
 ## 1.2.2
 - Changes/Improvements
     - Allow coercion of RW instance to superclass of model instance (see [#225](https://github.com/klum-dsl/klum-ast/issues/225))
