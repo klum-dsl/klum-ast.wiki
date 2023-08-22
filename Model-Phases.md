@@ -10,7 +10,7 @@ corresponding phase. Lifecycle annotations are annotations marked with the meta 
 methods must be parameterless and not be private. Their visibility will be downgraded to `protected` and they will be moved to
 the RW class.
 
-In addition to methods, fields of type `Closure` can also be annotated with lifecycle annotations. These closures will be exectued
+In addition to methods, fields of type `Closure` can also be annotated with lifecycle annotations (including `@Owner). These closures will be executed
 in their respective phases, with the RW object as delegate (i.e. will behave as like apply closures).
 
 The lifecycle annotations `@PostCreate` and `@PostApply` are a special case. These are not run as separate phases, but
@@ -40,10 +40,20 @@ there ordinals are spaced to allow for plugins to insert phases in between.
 The AutoCreate phase will create objects that are marked with `@AutoCreate` and have not been created yet. It also runs
 any lifecycle methods that are marked with `@AutoCreate`.
 
+## Owner (15)
+
+The Owner phase is a special variant of the AutoLink phase in that it links objects together, in that case fields
+annotated with the `@Owner` annotation. This is done before the AutoLink phase since AutoLink makes usually makes
+heavy use of the owner field.
+
 ## AutoLink (20)
 
 The AutoLink phase is bound to set field with references to existing objects somewhere in the model tree. This is done
 by annotating fields with `@LinkTo`. Also, regular lifecycle methods can be annotated with `@AutoLink` to be executed.
+
+## Default (25)
+
+The Default phase is used to set default values for non-DSL fields. See [Default Values](Default-Values.md) for details.
 
 ## PostTree (30)
 
