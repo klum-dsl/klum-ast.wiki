@@ -26,7 +26,7 @@
   - Ower fields can be filled with the actual root of the model. This works even if no explicit owner field is present (see [Root Owner](https://github.com/klum-dsl/klum-ast/wiki/Basics#root-owners))
   - Owner objects can be converted before handing them to owner fields or methods (see [Owner Converters](https://github.com/klum-dsl/klum-ast/wiki/Basics#owner-converters) and [#189](https://github.com/klum-dsl/klum-ast/issues/189))
   - New `@Role` annotation to infer the name of the owner field containing an object (see [Role fields](https://github.com/klum-dsl/klum-ast/wiki/Layer3#role-fields) and [#86](https://github.com/klum-dsl/klum-ast/issues/86))
-- Overwrite strategies for `copyFrom` and templates (see [Copy Strategies](https://github.com/klum-dsl/klum-ast/wiki/Copy-Strategies) and [#309](https://github.com/klum-dsl/klum-ast/issues/309))
+- Overwrite strategies for `copyFrom` and templates (see [Copy Strategies](https://github.com/klum-dsl/klum-ast/wiki/Copy-Strategies), [#309](https://github.com/klum-dsl/klum-ast/issues/309), [#348](https://github.com/klum-dsl/klum-ast/issues/348))
 - Multiple calls to a single object closure now configure the same object instead of completely overriding the previous field, the same for map entries using the same key. (see [#325](https://github.com/klum-dsl/klum-ast/issues/325)). While this is a more natural behaviour, it might break existing code in some corner cases, see [Migration](https://github.com/klum-dsl/klum-ast/wiki/Migration)).
 - Breadcrumbs: each Method or closures encountered while creating model is used to setup a breadcrumb path. This path is used in exceptions to identify the location of the problem in the scripts, which is especially handy when the model is split over various scripts. (see [Exception Handling](https://github.com/klum-dsl/klum-ast/wiki/Exception-Handling) and [#264](https://github.com/klum-dsl/klum-ast/issues/264))
 - Rework exception handling as a whole, this includes a new hierarchy of exceptions (see [Exception Handling](https://github.com/klum-dsl/klum-ast/wiki/Exception-Handling)) which contain relevant information about the phase in which the exception occured as well as the object which caused the exception. This is especially useful for validation exceptions. (see [#149](https://github.com/klum-dsl/klum-ast/issues/149) and [#288](https://github.com/klum-dsl/klum-ast/issues/288))
@@ -53,12 +53,12 @@
 ## Deprecations (see [Migration](https://github.com/klum-dsl/klum-ast/wiki/Migration)):
   - The `@Validation` annotation is deprecated. Use `@Validate` on class level instead.
   - creator methods on the model class have been deprecated.
-- Breaking changes ((see [Migration](https://github.com/klum-dsl/klum-ast/wiki/Migration))
+- Breaking changes (see [Migration](https://github.com/klum-dsl/klum-ast/wiki/Migration))
 - it is a compile error to place the `@Validate` annotation on a boolean field.
 - KlumAST is split into different modules, klum-ast-compile is compile-time only,
   klum-ast-runtime is needed for runtime as well. This completes
   the changes started in 1.2.0
-- In order for the serialization in jackson to work, the new klum-ast-jackson module needs to be included in the project (see [Jackson Integration](https://github.com/klum-dsl/klum-ast/wiki/Jackson-Integration)))))
+- In order for the serialization in jackson to work, the new klum-ast-jackson module needs to be included in the project (see [Jackson Integration](https://github.com/klum-dsl/klum-ast/wiki/Jackson-Integration))
 - The naming of virtual fields is changed, now the virtual field
   is identical to the method name (previously, the first element of the camel
   cased method name was removed).
@@ -66,12 +66,12 @@
 - Static Type Checking for Configuration Scripts does not (yet) work under Groovy 3
 - The `@Validation` annotation is deprecated, any use except for `@Validate(option=Validation.Option.VALIDATE_UNMARKED)` will have no effect.
 - Previously, only public methods were checked for illegal write access. This has been changed to include all visibilities. Protected methods that are conceptually write access methods must now also be annotated with @Mutator, otherwise a compile error is thrown.
-- The generated `validate()` method is now deprecated, use `KlumInstanceProxy.validate()` instead. This means that creating own validate methods is legal again.
+- The generated `validate()` method is now deprecated, use `KlumInstanceProxy.validate()` instead. This means that creating own `validate()` methods is legal again.
 - Owner fields are now set in a later phase, meaning that they are not yet set when apply closures are resolved. This logic must be moved to a later phase (postTree), for example using lifecycle closures.
 - Default values are no longer a modification of the getter but rather explicitly set during the 'default' phase. This might result in subtle differences in the behavior, especially when using a non-template as template / target for
  `copyFrom`. Make sure to create template instances with `Create.Template` if you want to use them as templates.
 
-##Fixes
+## Fixes
 - since rc.54
   - `Required.value()` is correctly translated to `Validate.message()` (see [#373](https://github.com/klum-dsl/klum-ast/issues/373))
   - CopyHandler should ignore field type IGNORED (see [#374](https://github.com/klum-dsl/klum-ast/issues/374))
@@ -79,7 +79,7 @@
   - root objects of the wrong type should silently be ignored. This allows partial models to be created, which is especially
     important for testing.
 - since rc.40
-  - unqalified links in KlumFactory's javadoc lead to javadoc failures
+  - unqualified links in KlumFactory's javadoc lead to javadoc failures
   - gradle model plugin used the wrong class in the model descriptor (model class instead of script class)
   - ClusterModel filtering against annotations did not always work due to the actual Field object not being retrieved
 - since rc.39
